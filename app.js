@@ -320,7 +320,6 @@
     return div.innerHTML;
   }
 
-  // Event Listeners
   quizForm.addEventListener("submit", handleQuizSubmit);
   nextQuestionBtn.addEventListener("click", handleNextQuestion);
   playAgainBtn.addEventListener("click", startNewRound);
