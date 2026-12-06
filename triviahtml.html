@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+< lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Newfoundland Trivia Challenge</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<>
   <header class="site-header">
     <div class="header-inner">
       <div class="brand">
@@ -24,6 +24,124 @@
       <img src="images/nl-banner.svg" alt="Signal Hill, Jellybean Row, and an iceberg off the coast of Newfoundland" class="hero-banner" />
     </div>
   </header>
+
+  <main class="container">
+    <section class="card quiz-section" aria-labelledby="quiz-heading">
+      <div class="section-header">
+        <h2 id="quiz-heading">10-Question Challenge</h2>
+        <div class="progress-meta">
+          <span id="question-counter">Question 1 of 10</span>
+          <span id="live-score">Score: 0</span>
+        </div>
+      </div>
+
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" id="progress-bar-container">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <form id="quiz-form" novalidate>
+        <fieldset class="question-fieldset">
+          <legend id="question-text" class="question-title">Loading question...</legend>
+          <p id="question-category" class="category-tag">Category</p>
+
+          <div id="options-container" class="options-grid" role="radiogroup" aria-labelledby="question-text">
+          </div>
+        </fieldset>
+
+        <div id="quiz-feedback" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+        <div class="form-actions">
+          <button type="submit" id="submit-answer-btn" class="btn btn-primary">Submit Answer</button>
+          <button type="button" id="next-question-btn" class="btn btn-secondary hidden">Next Question &rarr;</button>
+        </div>
+      </form>
+
+      <div id="results-panel" class="results-panel hidden" aria-live="polite">
+        <img src="images/puffin-badge.svg" alt="Celebratory Puffin" class="results-mascot" />
+        <h3>Round Complete!</h3>
+        <p class="final-score-text">
+          You answered <strong id="final-score-value">0</strong> out of <strong>10</strong> questions correctly!
+        </p>
+        <p id="final-rank-message" class="rank-message"></p>
+
+        <div id="review-list" class="review-list"></div>
+
+        <button type="button" id="play-again-btn" class="btn btn-primary btn-large">Play Again</button>
+      </div>
+    </section>
+
+    <section class="card add-question-section" aria-labelledby="add-heading">
+      <div class="section-header">
+        <h2 id="add-heading">Add a Custom Trivia Question</h2>
+        <button type="button" id="reset-storage-btn" class="btn btn-ghost btn-small" title="Remove custom questions from localStorage">
+          Reset Custom Questions
+        </button>
+      </div>
+      <p class="section-subtitle">
+        Expand the trivia pool! New questions are saved in your browser's <code>localStorage</code> and included automatically in future rounds.
+      </p>
+
+      <form id="add-question-form" novalidate>
+        <div class="form-group">
+          <label for="new-question">Question Text <span class="required">*</span></label>
+          <input type="text" id="new-question" name="newQuestion" placeholder="e.g., What is the provincial bird of Newfoundland and Labrador?" required />
+        </div>
+
+        <div class="options-inputs-grid">
+          <div class="form-group">
+            <label for="option-0">Option A <span class="required">*</span></label>
+            <input type="text" id="option-0" name="option0" placeholder="First possible answer" required />
+          </div>
+
+          <div class="form-group">
+            <label for="option-1">Option B <span class="required">*</span></label>
+            <input type="text" id="option-1" name="option1" placeholder="Second possible answer" required />
+          </div>
+
+          <div class="form-group">
+            <label for="option-2">Option C <span class="required">*</span></label>
+            <input type="text" id="option-2" name="option2" placeholder="Third possible answer" required />
+          </div>
+
+          <div class="form-group">
+            <label for="option-3">Option D <span class="required">*</span></label>
+            <input type="text" id="option-3" name="option3" placeholder="Fourth possible answer" required />
+          </div>
+        </div>
+
+        <div class="form-row-split">
+          <div class="form-group">
+            <label for="correct-answer-select">Correct Answer <span class="required">*</span></label>
+            <select id="correct-answer-select" name="correctAnswer" required>
+              <option value="">-- Select the correct option --</option>
+              <option value="0">Option A</option>
+              <option value="1">Option B</option>
+              <option value="2">Option C</option>
+              <option value="3">Option D</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="new-category">Category <span class="required">*</span></label>
+            <input type="text" id="new-category" name="newCategory" placeholder="e.g., Culture, Geography, History" required />
+          </div>
+        </div>
+
+        <div id="add-form-status" class="feedback-banner hidden" role="status" aria-live="polite"></div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-accent">Save Question to Pool</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>The Rock Trivia &bull; Newfoundland &amp; Labrador Edition &bull; Built with Semantic HTML, CSS &amp; Vanilla JavaScript</p>
+  </footer>
+
+  <script src="js/questions.js"></script>
+  <script src="js/app.js"></script>
 
 </body>
 </html>
